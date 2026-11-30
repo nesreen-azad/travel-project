@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Requests\Passenger;
+
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class UpdatePassengerRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'nationality_id' => ['string'],
+
+            'first_name' => ['string', 'min:2', 'max:80'],
+
+            'last_name' => ['string', 'min:2', 'max:150'],
+
+            'passport_no' => [Rule::unique('passengers', 'passport_no')],
+
+            'phone' => ['string', 'min:8', 'max:20'],
+
+            'email' => ['min:10', 'string', 'email'],
+
+            'birth_date' => [Rule::date()->format('Y-m-d')],
+
+            'passport_expired' => [Rule::date()->format('Y-m-d')],
+        ];
+    }
+}

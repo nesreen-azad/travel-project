@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\App;
+
+class Airline extends Model
+{
+    use HasUlids;
+
+    public $incrementing = false;
+    protected $keyType = 'string';
+
+    protected $fillable = [
+        'id',
+        'name_en',
+        'name_ar',
+        'code',
+    ];
+
+    protected function name(): Attribute
+    {
+        return Attribute::make(
+            get: fn () =>App::isLocale('en')?$this->name_en:$this->name_ar,
+        );
+    }
+
+    public function meals():HasMany{
+        return $this->hasMany(Airline_meal::class);
+    }
+
+    public function planes():HasMany{
+        return $this ->hasMany(Plane::class);
+    }
+}
