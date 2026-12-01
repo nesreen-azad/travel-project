@@ -33,17 +33,17 @@ class PassengerRequest extends FormRequest
     {
         return [
 
-            'nationality_id' => ['required','string'],
+            'nationality_id' => ['required', 'string'],
 
             'first_name' => ['min:2', 'max:80', 'required'],
 
             'last_name' => ['min:2', 'max:150', 'required'],
 
-            'passport_no' => ['required', Rule::unique('passengers', 'passport_no')],
+            'passport_no' => ['required', 'string', 'max:30', Rule::unique('passengers', 'passport_no')],
 
-            'phone' => ['min:8', 'max:20'],
+            'phone' => ['string', 'min:8', 'max:20'],
 
-            'email' => ['min:10', 'string', 'email'],
+            'email' => ['email', 'min:10', 'max:100'],
 
             'birth_date' => ['required', Rule::date()->format('Y-m-d')],
 

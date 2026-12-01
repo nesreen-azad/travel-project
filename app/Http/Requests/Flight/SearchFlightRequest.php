@@ -4,6 +4,7 @@ namespace App\Http\Requests\Flight;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class SearchFlightRequest extends FormRequest
 {
@@ -25,7 +26,7 @@ class SearchFlightRequest extends FormRequest
         return [
             'from_airport' => ['required', ' string'],
             'to_airport' => ['required', 'string'],
-            'date' => ['required'],
+            'date' => ['required', Rule::dateTime()],
         ];
     }
 }

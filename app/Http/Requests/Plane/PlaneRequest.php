@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Http\Requests\Flight;
+namespace App\Http\Requests\Plane;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class ShowFlightRequest extends FormRequest
+class PlaneRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -23,12 +23,10 @@ class ShowFlightRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'plane_id' => ['required'],
-            'from_airport' => ['required'],
-            'to_airport' => ['required'],
-            'flight_date' => ['required'],
-            'duration' => ['required'],
-            'arrivel' => ['required'],
+            'airline_id'=>['required','string'],
+            'code'=>['required','string','max:10'],
+            'plane_type'=>['string','nullable','max:50'],
+            'details'=>['string','nullable'],
         ];
     }
 }

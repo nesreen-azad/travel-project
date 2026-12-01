@@ -1,9 +1,11 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Plane;
 
+use App\Enums\PlaneSeatStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class PlaneSeatRequest extends FormRequest
 {
@@ -23,9 +25,9 @@ class PlaneSeatRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'plane_id' => ['required'],
-            'seat_no' => ['required', 'string'],
-            'class' => ['required','in:first,economy'],
+            'plane_id' => ['required','string'],
+            'seat_no' => ['required', 'string','max:20'],
+            'class' => ['required',Rule::enum(PlaneSeatStatus::class)],
             'price' => ['required', 'decimal:2'],
         ];
     }

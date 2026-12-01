@@ -23,9 +23,9 @@ class FlightWeightRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'flight_id' => ['required'],
-            'handbag' => ['required', 'string', 'max:10'],
-            'lagage' => ['required', 'max:10'],
+            'flight_id' => ['required', 'string'],
+            'handbag' => ['required', 'string', 'max:5'],
+            'lagage' => ['required', 'string', 'max:10'],
             'price' => ['required', 'decimal:2'],
         ];
     }

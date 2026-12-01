@@ -1,18 +1,18 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Airline;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class ShowTicketRequest extends FormRequest
+class AirlineRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,9 @@ class ShowTicketRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name_en' => [ 'required','string','max:100'],
+            'name_ar' => [ 'required','string','max:100'],
+            'code' => [ 'required','string','max:10'],
         ];
     }
 }

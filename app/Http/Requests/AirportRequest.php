@@ -23,11 +23,11 @@ class AirportRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'location_id' => ['required'],
+            'location_id' => ['required','string'],
             'name_en' => ['required', 'string', 'max:40'],
             'name_ar' => ['required', 'string', 'max:60'],
             'code' => ['required', 'string', 'max:10'],
-            'city_id' => ['required'],
+            'city_id' => ['required','string'],
         ];
     }
 }

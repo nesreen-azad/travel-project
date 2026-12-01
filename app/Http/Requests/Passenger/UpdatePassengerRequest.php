@@ -30,11 +30,11 @@ class UpdatePassengerRequest extends FormRequest
 
             'last_name' => ['string', 'min:2', 'max:150'],
 
-            'passport_no' => [Rule::unique('passengers', 'passport_no')],
+            'passport_no' => ['string', 'max:30', Rule::unique('passengers', 'passport_no')],
 
             'phone' => ['string', 'min:8', 'max:20'],
 
-            'email' => ['min:10', 'string', 'email'],
+            'email' => ['email', 'min:10', 'max:100'],
 
             'birth_date' => [Rule::date()->format('Y-m-d')],
 

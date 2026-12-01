@@ -14,38 +14,21 @@ use App\Models\Flight;
 use App\Models\Flight_weight;
 use App\Models\Passenger;
 use App\Models\Plane;
-// use App\Traits\ApiGenelarResponse;
 use App\Models\Ticket;
 use App\Notifications\UpdateFlight;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Notification;
 
 class FlightController extends Controller
 {
-    // use ApiGenelarResponse;
-
-    public function index()
+    public function index():JsonResponse
     {
         $flights = Flight::all(); // where('flight_date', '>', now())->paginate(10);
 
-        return $this->success(FlightResource::collection($flights), 'index flight done successfully');
+        return $this->success(FlightResource::collection($flights));
     }
 
-    public function fromSearch(string $airport)
-    {
-
-        $airportID = Airport::select('id')->where('name_en', 'LIKE', '%{$airport}%')->orWhere('code', 'LIKE', '%{$airport}%')->first();
-        $results = Flight::where('from_airport', '=', $airportID)->availibleFlight()->paginate(15);
-
-        if (empty($results)) {
-            return $this->success('please enter an exist airport');
-        }
-
-        return $this->success(FlightResource::collection($results), 'search done successfully');
-
-    }
-
-    public function multiSearch(SearchFlightRequest $request)
+    public function multiSearch(SearchFlightRequest $request):JsonResponse
     {
 
         $from = Airport::select('id')->where('name_en', 'like', "%{$request->from_airport}%")->orWhere('code', 'like', "%{$request->from_airport}%")->firstOrFail();
@@ -56,7 +39,7 @@ class FlightController extends Controller
         return $this->success(FlightResource::collection($flights)->response());
     }
 
-    public function create(CreateFlightRequest $request)
+    public function create(CreateFlightRequest $request):JsonResponse
     {
 
         $plane = Plane::where('id', '=', $request->plane_id)->firstOrFail();
@@ -65,33 +48,10 @@ class FlightController extends Controller
 
         $flight = Flight::create($request->validated());
 
-        return $this->success(new FlightResource($flight), 'success');
+        return $this->success(new FlightResource($flight));
     }
 
-    /*
-    /** @param \App\Models\Flight $flight */
-    /*
-    public function update(UpdateFlightRequest $request, Flight $flight)
-    {
-        dd($flight);
-        $flight->update($request->validated());
-        $flightId = $flight->id;
-        $passengers = Passenger::whereIn('id', function ($query) use ($flightId) {
-            $query->select('passenger_id')
-                ->from('tickets')
-                ->where('flight_id', $flightId)
-                ->get();
-        })->get();
-        $content = 'your flight changed';
-        if (! empty($passengers)) {
-            Notification::send($passengers, new UpdateFlight($flight, $content));
-        }
-
-        return $this->success(new FlightResource($flight), 'update successfully');
-    }
-    */
-
-    public function update(UpdateFlightRequest $request, $flightId)
+    public function update(UpdateFlightRequest $request, string $flightId):JsonResponse
     {
         Flight::where('id', $flightId)->update($request->validated());
         $flight = Flight::where('id', $flightId)->firstOrFail();
@@ -107,26 +67,26 @@ class FlightController extends Controller
             Notification::send($passengers, new UpdateFlight($flight, $content));
         }
 
-        return $this->success(new FlightResource($flight), 'update successfully');
+        return $this->success(new FlightResource($flight));
     }
 
-    public function showAllTickets($flight_id)
+    public function showAllTickets(string $flight_id):JsonResponse
     {
         $flight = Flight::find($flight_id);
 
         if (empty($flight)) {
-            return $this->coreResponse(false, "the flight is't found ", null, null, 404);
+            return $this->coreResponse(false, 404);
         }
 
         $tickets = Ticket::where('flight_id', $flight_id)->paginate(12);
         if (empty($tickets)) {
-            return $this->coreResponse(false, 'Not Found ', null, null, 404);
+            return $this->coreResponse(false, 404);
         }
 
-        return $this->success(TicketResource::collection($tickets), 'done succefully ');
+        return $this->success(TicketResource::collection($tickets));
     }
 
-    public function addWeight(FlightWeightRequest $request)
+    public function addWeight(FlightWeightRequest $request):JsonResponse
     {
         $weight = Flight_weight::create($request->validated());
 

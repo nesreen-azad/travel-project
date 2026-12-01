@@ -1,32 +1,27 @@
 <?php
 
-namespace App\Http\Controllers\Auth;
+namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
-use App\Http\Requests\ImageRequest;
-use App\Http\Resources\Auth\LoginResource;
-use App\Http\Resources\Auth\RegisterResource;
-use App\Mail\WelcomeMail;
+use App\Http\Resources\Auth\UserResource;
+//use App\Mail\WelcomeMail;
 use App\Models\User;
-use App\Traits\ApiGenelarResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthController extends Controller
 {
-    use ApiGenelarResponse;
 
     public function register(RegisterRequest $request): JsonResponse
     {
         DB::beginTransaction();
-        // todo send the welcome email to register
 
         $user = User::create($request->validated());
 
@@ -35,7 +30,7 @@ class AuthController extends Controller
         DB::commit();
 
         return $this->created([
-            new RegisterResource($user),
+            new UserResource($user),
             'token' => $authToken,
         ]);
 
@@ -47,16 +42,16 @@ class AuthController extends Controller
         $user = User::where('email', $request->input('email'))->first();
 
         if (! $user || ! Hash::check($request->input('password'), $user->password)) {
-            return $this->error('Invalid credentials provided.', 401);
+            return $this->error(401);
         }
 
         $authToken = $user->createToken('auth_token')->plainTextToken;
         // Mail::to('nesreen.azad@gmail.com')->send(new WelcomeMail);
 
         return $this->success([
-            new LoginResource($user),
+            new UserResource($user),
             'token' => $authToken,
-        ], 'Authenticated successfully.'
+        ]
         );
 
     }
@@ -89,7 +84,7 @@ class AuthController extends Controller
         ]);
     }
 */
-    public function logout(): JsonResponse
+    public function logout(): Response
     {
         /** @var User $user */
         $user = Auth::user();
@@ -98,6 +93,6 @@ class AuthController extends Controller
         $token = $user->currentAccessToken();
         $token->delete();
 
-        return $this->success(null, 'Logged out successfully and token revoked.');
+        return response()->noContent();
     }
 }

@@ -11,7 +11,7 @@ use App\Models\Plane;
 use App\Models\Plane_seat;
 use App\Models\Ticket;
 
-function Details($id)
+function Details(string $id)
 {
 
     $ticket = Ticket::where('id', '=', $id)->first();
