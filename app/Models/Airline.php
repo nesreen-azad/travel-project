@@ -13,27 +13,36 @@ class Airline extends Model
     use HasUlids;
 
     public $incrementing = false;
+
     protected $keyType = 'string';
 
-    protected $fillable = [
-        'id',
-        'name_en',
-        'name_ar',
-        'code',
-    ];
+    protected $guarded = ['id', 'updated_at', 'created_at'];
 
     protected function name(): Attribute
     {
         return Attribute::make(
-            get: fn () =>App::isLocale('en')?$this->name_en:$this->name_ar,
+            get: fn () => App::isLocale('en') ? $this->name_en : $this->name_ar,
         );
     }
 
-    public function meals():HasMany{
+    public static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+
+            $model->code = substr($model->name_en, 0, 3);
+
+        });
+    }
+
+    public function meals(): HasMany
+    {
         return $this->hasMany(Airline_meal::class);
     }
 
-    public function planes():HasMany{
-        return $this ->hasMany(Plane::class);
+    public function planes(): HasMany
+    {
+        return $this->hasMany(Plane::class);
     }
 }

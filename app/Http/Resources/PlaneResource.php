@@ -17,7 +17,7 @@ class PlaneResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'airline' => Airline::where('id', $this->airline_id)->first()->name,
+            'airline' =>$this->airline?->name,
             'code' => $this->code,
             'plane_type' => $this->plane_type,
             'details' => $this->details,

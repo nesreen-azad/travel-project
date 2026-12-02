@@ -19,7 +19,7 @@ class AirlineMealResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'content' => $this->content,
-            'airline' =>Airline::where('id',$this->airline_id)->first()->name,
+            'airline' =>$this->airline_id,
             'amount' => $this->amount,
             'price' => $this->price,
         ];

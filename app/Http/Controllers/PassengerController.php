@@ -10,31 +10,18 @@ use Illuminate\Http\JsonResponse;
 
 class PassengerController extends Controller
 {
-    public function index():JsonResponse
+    public function index(): JsonResponse
     {
-        $passengers = Passenger::paginate(10);
-
-        return $this->success(PassengerResource::collection($passengers));
+        return $this->success(PassengerResource::collection(Passenger::paginate()));
     }
 
-    public function store(PassengerRequest $request):JsonResponse
+    public function store(PassengerRequest $request): JsonResponse
     {
-        $validated = $request->validated();
-
-        if (! empty(Passenger::where('passport_no', $validated['passport_no'])->first())) {
-            return $this->coreResponse(false, 403);
-        }
-
-        $passenger = Passenger::create($validated);
-
-        return $this->created(new PassengerResource($passenger));
+        return $this->success(new PassengerResource(Passenger::create($request->validated())));
     }
 
-    public function update(UpdatePassengerRequest $request, string $passenger):JsonResponse
+    public function update(UpdatePassengerRequest $request, Passenger $passenger): JsonResponse
     {
-        Passenger::where('id', $passenger)->update($request->validated());
-        $passengerData = Passenger::where('id', $passenger)->first();
-
-        return $this->success(new PassengerResource($passengerData));
+        return $this->success(new PassengerResource($passenger->update($request->validated())));
     }
 }

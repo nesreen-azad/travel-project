@@ -13,27 +13,27 @@ class Airport extends Model
     use HasUlids;
 
     public $incrementing = false;
+
     protected $keyType = 'string';
 
-    protected $fillable = [
-        'id',
-        'location_id',
-        'name_en',
-        'name_ar',
-        'code',
-        'city_id',
-    ];
+    protected $guarded = ['id', 'updated_at', 'created_at'];
 
     protected function name(): Attribute
     {
         return Attribute::make(
-            get: fn () =>app()->getLocale()=='en'?$this->name_en:$this->name_ar,
+            get: fn () => app()->getLocale() == 'en' ? $this->name_en : $this->name_ar,
         );
     }
 
-    public function location(): BelongsTo
+    public static function boot()
     {
-        return $this->belongsTo(Location::class);
+        parent::boot();
+
+        static::creating(function ($model) {
+
+            $model->code = substr($model->name_en, 0, 3);
+
+        });
     }
 
     public function city(): BelongsTo

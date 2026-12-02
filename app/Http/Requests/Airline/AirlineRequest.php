@@ -2,9 +2,13 @@
 
 namespace App\Http\Requests\Airline;
 
+use App\Models\Airline;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\Attributes\FailOnUnknownFields;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
+#[FailOnUnknownFields]
 class AirlineRequest extends FormRequest
 {
     /**
@@ -23,9 +27,8 @@ class AirlineRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name_en' => [ 'required','string','max:100'],
-            'name_ar' => [ 'required','string','max:100'],
-            'code' => [ 'required','string','max:10'],
+            'name_en' => [ 'required','string','max:100',Rule::unique(Airline::class,'name_en')],
+            'name_ar' => [ 'required','string','max:100',Rule::unique(Airline::class,'name_ar')],
         ];
     }
 }

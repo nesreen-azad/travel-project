@@ -2,7 +2,6 @@
 
 namespace App\Http\Resources;
 
-use App\Models\Plane;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -17,7 +16,7 @@ class PlaneSeatResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'plane_id' => Plane::select('id','code')->where('id',$this->plane_id)->first()->toArray(),
+            'plane_id' => PlaneResource::make($this->whenLoaded('plane')),
             'seat_no' => $this->seat_no,
             'class' => $this->class,
             'price' => $this->price,

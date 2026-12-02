@@ -2,10 +2,13 @@
 
 namespace App\Http\Requests\Flight;
 
+use App\Models\Airport;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\Attributes\FailOnUnknownFields;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+#[FailOnUnknownFields]
 class SearchFlightRequest extends FormRequest
 {
     /**
@@ -24,9 +27,10 @@ class SearchFlightRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'from_airport' => ['required', ' string'],
-            'to_airport' => ['required', 'string'],
-            'date' => ['required', Rule::dateTime()],
+            'from_airport' => ['required', ' string',Rule::exists(Airport::class,'id')],
+            'to_airport' => ['required', 'string',Rule::exists(Airport::class,'id')],
+            'from_date' => ['required', Rule::dateTime()],
+            'to_date'=>['required',Rule::dateTime()],
         ];
     }
 }

@@ -2,10 +2,13 @@
 
 namespace App\Http\Requests\Passenger;
 
+use App\Models\Country;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\Attributes\FailOnUnknownFields;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+#[FailOnUnknownFields]
 class UpdatePassengerRequest extends FormRequest
 {
     /**
@@ -24,7 +27,7 @@ class UpdatePassengerRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nationality_id' => ['string'],
+            'nationality_id' => ['string',Rule::exists(Country::class,'id')],
 
             'first_name' => ['string', 'min:2', 'max:80'],
 

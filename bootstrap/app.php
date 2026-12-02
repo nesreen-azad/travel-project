@@ -9,11 +9,13 @@ use Illuminate\Support\Facades\Route;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        api: __DIR__.'/../routes/api/public.php',
         then: function () {
-            Route::middleware(['api','auth:sanctum'])
+            Route::middleware(['api', 'auth:sanctum'])
                 ->prefix('/api/')
                 ->group(base_path('routes/api/private.php'));
+            Route::middleware('api')
+                ->prefix('/api/')
+                ->group(base_path('routes/api/public.php'));
         },
 
     )

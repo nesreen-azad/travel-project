@@ -2,9 +2,13 @@
 
 namespace App\Http\Requests;
 
+use App\Models\City;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\Attributes\FailOnUnknownFields;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
+#[FailOnUnknownFields]
 class AirportRequest extends FormRequest
 {
     /**
@@ -23,11 +27,11 @@ class AirportRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'location_id' => ['required','string'],
             'name_en' => ['required', 'string', 'max:40'],
             'name_ar' => ['required', 'string', 'max:60'],
-            'code' => ['required', 'string', 'max:10'],
-            'city_id' => ['required','string'],
+            'city_id' => ['required', 'string', Rule::exists(City::class, 'id')],
+            'lang' => ['required', 'string', 'max:14'],
+            'lat' => ['required', 'string', 'max:14'],
         ];
     }
 }

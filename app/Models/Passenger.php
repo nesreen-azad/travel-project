@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
+use Override;
 
 class Passenger extends Model
 {
@@ -18,27 +19,30 @@ class Passenger extends Model
 
     protected $keyType = 'string';
 
-    protected $fillable = [
-        'id',
-        'nationality_id',
-        'first_name',
-        'last_name',
-        'passport_no',
-        'phone',
-        'email',
-        'birth_date',
-        'passport_expired',
-    ];
+    protected $guarded = ['id', 'updated_at', 'created_at'];
 
     protected $casts = [
         'birth_date' => 'date',
         'pasport_expired' => 'date',
     ];
 
+    protected $perPage = 10;
+
+    #[Override]
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where('id', $value)->firstOrFail();
+    }
+
     protected function fullName(): Attribute
     {
         return Attribute::make(
-            get: fn (mixed $value, array $attributes) => "{$attributes['first_name']} {$attributes['last_name']}",
+            get: function (mixed $value, array $attributes) {
+                $attributes['first_name'] = strip_tags(trim($this->first_name));
+                $attributes['last_name'] = strip_tags(trim($this->last_name));
+
+                return "{$attributes['first_name']} {$attributes['last_name']}";
+            },
         );
     }
 

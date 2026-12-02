@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
+use Override;
 
 class Ticket extends Model
 {
@@ -29,6 +30,13 @@ class Ticket extends Model
         'notes',
     ];
 
+    protected $perPage = 10;
+
+    #[Override]
+    public function resolveRouteBinding($value, $field = null)
+    {
+        return $this->where('id',$value)->firstOrFail();
+    }
     public function passenger(): BelongsTo
     {
         return $this->belongsTo(Passenger::class);

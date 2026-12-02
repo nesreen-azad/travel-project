@@ -9,20 +9,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Flight_weight extends Model
 {
-    protected $table = 'flights_weights';
-
     use HasUlids;
 
+    protected $table = 'flights_weights';
+
     public $incrementing = false;
+
     protected $keyType = 'string';
 
-    protected $fillable = [
-        'id',
-        'flight_id',
-        'handbag',
-        'lagage',
-        'price',
-    ];
+    protected $guarded = ['id', 'updated_at', 'created_at'];
 
     public function flight(): BelongsTo
     {

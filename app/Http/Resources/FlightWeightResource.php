@@ -17,7 +17,7 @@ class FlightWeightResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'flight_id' => Flight::select('id', 'flight_date')->where('id', $this->flight_id)->first()->toArray(),
+            'flight_id' => $this->flight_id,
             'handbag' => $this->handbag,
             'lagage' => $this->lagage,
             'price' => $this->price,

@@ -2,6 +2,10 @@
 
 namespace App\Http\Resources\Ticket;
 
+use App\Http\Resources\AirlineMealResource;
+use App\Http\Resources\FlightWeightResource;
+use App\Http\Resources\Passenger\PassengerResource;
+use App\Http\Resources\PlaneSeatResource;
 use App\Models\Airline_meal;
 use App\Models\Flight_weight;
 use App\Models\Passenger;
@@ -21,10 +25,10 @@ class TicketResource extends JsonResource
         return [
         'id'=>$this->id,
         'pnr'=>$this->pnr,
-        'passenger'=>Passenger::select('id','first_name','last_name','passport_no')->where('id',$this->passenger_id)->first()->toArray(),
-        'meal'=>Airline_meal::select('id','name','content','amount')->where('id',$this->meal_id)->first()->toArray(),
-        'seat_number'=>Plane_seat::select('id','seat_no','class','price')->where('id',$this->seat_number)->first()->toArray(),
-        'weight'=>Flight_weight::select('id','handbag','lagage','price')->where('id',$this->weight_id)->first()->toArray(),
+        'passenger'=>  PassengerResource::make($this->whenLoaded('passenger')),
+        'meal'=>AirlineMealResource::make($this->whenLoaded('meal')),
+        'seat_number'=>PlaneSeatResource::make($this->whenLoaded('seate_number')),
+        'weight'=>FlightWeightResource::make($this->whenLoaded('weight')),
         'extra_weight'=>$this->extra_weight,
         'price'=>$this->price,
         'notes'=>$this->notes,

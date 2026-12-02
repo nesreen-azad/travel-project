@@ -17,7 +17,7 @@ class PassengerResource extends JsonResource
     {
         return [
         'id'=>$this->id,
-        'nationality'=>[ Country::where('id',$this->nationality_id)->first()->name],
+        'nationality'=> Country::where('id',$this->nationality_id)->first()->name,
         'first_name'=>$this->first_name,
         'last_name'=>$this->last_name,
         'passport_no'=>$this->passport_no,

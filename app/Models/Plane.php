@@ -12,15 +12,10 @@ class Plane extends Model
     use HasUlids;
 
     public $incrementing = false;
+
     protected $keyType = 'string';
 
-    protected $fillable = [
-        'id',
-        'airline_id',
-        'code',
-        'plane_type',
-        'details',
-    ];
+    protected $guarded = ['id', 'updated_at', 'created_at'];
 
     public function airline(): BelongsTo
     {
@@ -30,5 +25,10 @@ class Plane extends Model
     public function plane_seats(): HasMany
     {
         return $this->hasMany(Plane_seat::class);
+    }
+
+    public function fights(): HasMany
+    {
+        return $this->hasMany(Flight::class);
     }
 }

@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('airports', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->foreignUlid('location_id')->references('id')->on('locatoins')->restrictOnDelete();
             $table->string('name_en', 100);
             $table->string('name_ar', 100);
             $table->string('code', 10);
+            $table->string('lang',14);
+            $table->string('lat',14);
             $table->foreignUlid('city_id')->references('id')->on('cities')->restrictOnDelete();
             $table->timestamps();
         });

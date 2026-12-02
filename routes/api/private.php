@@ -12,8 +12,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/logout', [AuthController::class, 'logout']);
 
-// Route::post('/register-load-image/', [AuthController::class, 'imageLoad']);
-// Route::delete('/deleteImage/{user_id}', [AuthController::class, 'deleteImage']);
 Route::post('/upload-image', [ImageController::class, 'store']);
 
 Route::prefix('/airline')->group(function () {
@@ -28,8 +26,6 @@ Route::prefix('/plane')->group(function () {
 
 Route::prefix('/airport')->group(function () {
     Route::post('/create', [AirportController::class, 'create']);
-    Route::post('/add-lcation/{lang}/{lat}', [AirportController::class, 'addLocation']);
-
 });
 
 Route::prefix('/passengers')->group(function () {
@@ -40,9 +36,8 @@ Route::prefix('/passengers')->group(function () {
 
 Route::prefix('/flights')->group(function () {
     Route::get('/index', [FlightController::class, 'index']);
-    Route::get('/search/{airport}', [FlightController::class, 'fromSearch']);
+    Route::get('/search/', [FlightController::class, 'search']);
     Route::post('/create', [FlightController::class, 'create']);
-    Route::get('/search', [FlightController::class, 'multiSearch']);
     Route::put('/update/{flight}', [FlightController::class, 'update']);
     Route::get('/get-ticket-details/{id}', [FlightController::class, 'showAllTickets']);
     Route::post('/add-weight', [FlightController::class, 'addWeight']);
@@ -52,7 +47,6 @@ Route::prefix('/ticket')->group(function () {
     Route::post('/book-a-flight', [TicketController::class, 'book']);
     Route::delete('/soft-delete/{ticket}', [TicketController::class, 'softDelete']);
     Route::delete('/hard-delete/{ticket}', [TicketController::class, 'hardDelete']);
-    Route::get('/details/{ticket}', [TicketController::class, 'ticketDetails']);
 
 });
 

@@ -12,18 +12,14 @@ use Illuminate\Http\JsonResponse;
 
 class AirlineController extends Controller
 {
-    public function create(AirlineRequest $request):JsonResponse
+    public function create(AirlineRequest $request): JsonResponse
     {
-        $airline = Airline::create($request->validated());
-
-        return $this->created(new AirlineResource($airline));
+        return $this->success(new AirlineResource(Airline::create($request->validated())));
     }
 
-    public function addMeal(AirlineMealRequest $request):JsonResponse
+    public function addMeal(AirlineMealRequest $request): JsonResponse
     {
-        $meal = Airline_meal::create($request->validated());
-
-        return $this->created(new AirlineMealResource($meal));
+        return $this->success(new AirlineMealResource(Airline_meal::create($request->validated())));
 
     }
 }

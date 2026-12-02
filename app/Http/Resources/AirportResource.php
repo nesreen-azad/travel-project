@@ -19,10 +19,11 @@ class AirportResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'location_id' =>Location::select('id','lang','lat')->where('id', $this->location_id)->first()->toArray(),
             'name' => $this->name,
             'code' => $this->code,
-            'city' => City::where('id',$this->city_id)->first()->name,
+            'lang' =>$this->lang,
+            'lat'  =>$this->lat,
+            'city' =>$this->city?->name,
         ];
     }
 }
