@@ -11,7 +11,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -22,7 +21,7 @@ class User extends Authenticatable
 
     protected $keyType = 'string';
 
-    protected $guarded = ['id', 'updated_at', 'created_at'];
+    // protected $guarded = ['id', 'updated_at', 'created_at'];
 
     /**
      * Get the attributes that should be cast.

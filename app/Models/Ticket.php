@@ -17,19 +17,6 @@ class Ticket extends Model
     public $incrementing = false;
     protected $keyType = 'string';
 
-    protected $fillable = [
-        'id',
-        'pnr',
-        'passenger_id',
-        'flight_id',
-        'meal_id',
-        'seat_number',
-        'weight_id',
-        'extra_weight',
-        'price',
-        'notes',
-    ];
-
     protected $perPage = 10;
 
     #[Override]

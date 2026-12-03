@@ -20,8 +20,6 @@ return Application::configure(basePath: dirname(__DIR__))
 
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias([
-            'localizationMiddleware' => ApiLocalizationMiddleware::class]);
         $middleware->append(ApiLocalizationMiddleware::class);
 
     })

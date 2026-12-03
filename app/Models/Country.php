@@ -14,14 +14,6 @@ class Country extends Model
     public $incrementing = false;
     protected $keyType = 'string';
 
-    protected $fillable = [
-        'id',
-        'name_en',
-        'name_ar',
-        'nationality_en',
-        'nationality_ar',
-
-    ];
     public $timestamps = false;
 
     protected function name(): Attribute

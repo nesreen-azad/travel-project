@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\NotFoundException;
 use App\Http\Requests\Ticket\BookTicketRequest;
 use App\Http\Resources\Ticket\TicketResource;
 use App\Models\Flight;
@@ -15,8 +16,9 @@ class TicketController extends Controller
 
     public function book(BookTicketRequest $request): JsonResponse
     {
-
-        Flight::findOrFail($request->flight_id)->availibleFlight();
+        if(Flight::findOrFail($request->flight_id)->availibleFlight()){
+            throw new NotFoundException(404,"the flight is not available");
+        }
 
         return $this->success(new TicketResource(Ticket::create($request->validated())));
     }
@@ -31,7 +33,6 @@ class TicketController extends Controller
     public function hardDelete(string $id)
     {
         Ticket::findOrFail($id)->forceDelete();
-
         return response()->noContent();
     }
 }

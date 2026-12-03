@@ -16,13 +16,6 @@ class City extends Model
 
     protected $keyType = 'string';
 
-    protected $fillable = [
-        'id',
-        'name_en',
-        'name_ar',
-        'country_id',
-    ];
-
     public $timestamps = false;
 
     protected function name(): Attribute
