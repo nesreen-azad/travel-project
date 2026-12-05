@@ -19,8 +19,6 @@ class Flight extends Model
 
     protected $keyType = 'string';
 
-    //protected $guarded = ['id', 'updated_at', 'created_at'];
-
     protected $casts = [
         'flight_date' => 'datetime:Y-m-d H:i:s',
         'arrivel' => 'datetime:Y-m-d H:i:s',

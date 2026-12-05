@@ -21,8 +21,6 @@ class User extends Authenticatable
 
     protected $keyType = 'string';
 
-    // protected $guarded = ['id', 'updated_at', 'created_at'];
-
     /**
      * Get the attributes that should be cast.
      *

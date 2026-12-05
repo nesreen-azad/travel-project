@@ -16,8 +16,6 @@ class Airport extends Model
 
     protected $keyType = 'string';
 
-    //protected $guarded = ['id', 'updated_at', 'created_at'];
-
     protected function name(): Attribute
     {
         return Attribute::make(

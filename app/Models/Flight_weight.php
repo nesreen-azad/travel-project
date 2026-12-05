@@ -17,8 +17,6 @@ class Flight_weight extends Model
 
     protected $keyType = 'string';
 
-    //protected $guarded = ['id', 'updated_at', 'created_at'];
-
     public function flight(): BelongsTo
     {
         return $this->belongsTo(Flight::class);

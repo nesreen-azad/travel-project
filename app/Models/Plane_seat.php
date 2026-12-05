@@ -17,8 +17,6 @@ class Plane_seat extends Model
 
     protected $keyType = 'string';
 
-    //protected $guarded = ['id', 'updated_at', 'created_at'];
-
     public function plane(): BelongsTo
     {
         return $this->belongsTo(Plane::class);
