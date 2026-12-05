@@ -9,15 +9,18 @@ use App\Models\Flight;
 use App\Models\Ticket;
 use Illuminate\Http\JsonResponse;
 
-
+use function Symfony\Component\Clock\now;
 
 class TicketController extends Controller
 {
-
     public function book(BookTicketRequest $request): JsonResponse
     {
-        if(Flight::findOrFail($request->flight_id)->availibleFlight()){
-            throw new NotFoundException(404,"the flight is not available");
+        if (Flight::query()
+            ->where('id',$request->flight_id)
+            ->availible()
+            ->get()
+            ->isEmpty()) {
+            throw new NotFoundException(404, 'the flight is not available');
         }
 
         return $this->success(new TicketResource(Ticket::create($request->validated())));
@@ -33,6 +36,7 @@ class TicketController extends Controller
     public function hardDelete(string $id)
     {
         Ticket::findOrFail($id)->forceDelete();
+
         return response()->noContent();
     }
 }

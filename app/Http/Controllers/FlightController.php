@@ -17,8 +17,6 @@ use App\Notifications\UpdateFlight;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Notification;
 
-use function PHPUnit\Framework\isEmpty;
-
 class FlightController extends Controller
 {
     public function index(): JsonResponse
@@ -36,7 +34,7 @@ class FlightController extends Controller
             )
             ->paginate();
 
-        if (isEmpty($flights)) {
+        if ($flights->isEmpty()) {
             throw new NotFoundException(404, "no flight found with this data");
         }
 
@@ -63,7 +61,7 @@ class FlightController extends Controller
     public function showAllTickets(Flight $flight): JsonResponse
     {
         $tickets = Ticket::where('flight_id', $flight->id)->paginate();
-        if (isEmpty($tickets)) {
+        if ($tickets->isEmpty()) {
             throw new NotFoundException(404, 'No ticket booked for this flight ');
         }
 

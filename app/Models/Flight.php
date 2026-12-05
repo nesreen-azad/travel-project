@@ -34,7 +34,7 @@ class Flight extends Model
         return $this->where('id', $value)->firstOrFail();
     }
 
-    public function scopeAvailibleFlight(Builder $query): Builder
+    public function scopeAvailible(Builder $query): Builder
     {
         return $query->where('flight_date', '>', now());
 
