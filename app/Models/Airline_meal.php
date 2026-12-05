@@ -16,7 +16,6 @@ class Airline_meal extends Model
 
     protected $keyType = 'string';
 
-    //protected $guarded = ['id', 'updated_at', 'created_at'];
     public $casts = [
         'amount' => 'integer',
     ];
