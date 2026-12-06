@@ -20,7 +20,7 @@ class TicketController extends Controller
             ->availible()
             ->get()
             ->isEmpty()) {
-            throw new NotFoundException(404, 'the flight is not available');
+            throw new NotFoundException();
         }
 
         return $this->success(new TicketResource(Ticket::create($request->validated())));

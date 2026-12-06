@@ -38,7 +38,7 @@ class AuthController extends Controller
         $user = User::where('email', $request->input('email'))->first();
 
         if (! $user || ! Hash::check($request->input('password'), $user->password)) {
-            throw new NotFoundException(404, "the user {$request->email} is not found ");
+            throw new NotFoundException("the user {$request->email} is not found ");
         }
 
         $authToken = $user->createToken('auth_token')->plainTextToken;
