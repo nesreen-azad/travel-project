@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Plane;
 
 //use App\Enums\PlaneSeatStatus;
+
+use App\Enums\Permission;
 use App\Models\Plane;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\Attributes\FailOnUnknownFields;
@@ -17,7 +19,7 @@ class PlaneSeatRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->hasPermissions([Permission::MANAGE_FLIGHT_AIRPORT->value]);
     }
 
     /**

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\Permission as EnumsPermission;
 use App\Models\Permission;
 use App\Models\User;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -16,7 +17,7 @@ class AddUserReqest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->hasPermissions([EnumsPermission::MANAGE_USER->value]);
     }
 
     /**

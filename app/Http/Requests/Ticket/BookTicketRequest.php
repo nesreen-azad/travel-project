@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Ticket;
 
+use App\Enums\Permission;
 use App\Models\Airline_meal;
 use App\Models\Flight;
 use App\Models\Flight_weight;
@@ -20,7 +21,7 @@ class BookTicketRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->hasPermissions([Permission::MANAGE_FLIGHT_AIRPORT->value]);
     }
 
     /**

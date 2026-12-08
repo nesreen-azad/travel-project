@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Airline;
 
+use App\Enums\Permission;
 use App\Models\Airline;
 use App\Models\Airline_meal;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -17,7 +18,7 @@ class AirlineMealRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->hasPermissions([Permission::MANAGE_FLIGHT_AIRPORT->value]);
     }
 
     /**

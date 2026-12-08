@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Flight;
 
+use App\Enums\Permission;
 use App\Models\Airport;
 use App\Models\Plane;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -17,7 +18,7 @@ class CreateFlightRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->hasPermissions([Permission::MANAGE_FLIGHT_AIRPORT->value]);
     }
 
     /**

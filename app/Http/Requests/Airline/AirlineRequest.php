@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Airline;
 
+use App\Enums\Permission;
 use App\Models\Airline;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\Attributes\FailOnUnknownFields;
@@ -16,7 +17,7 @@ class AirlineRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->hasPermissions([Permission::MANAGE_FLIGHT_AIRPORT->value]);
     }
 
     /**

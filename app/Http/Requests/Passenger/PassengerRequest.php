@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Passenger;
 
+use App\Enums\Permission;
 use App\Models\Country;
 use Illuminate\Foundation\Http\Attributes\FailOnUnknownFields;
 use Illuminate\Foundation\Http\FormRequest;
@@ -15,7 +16,7 @@ class PassengerRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->hasPermissions([Permission::MANAGE_PASSENGER_TICKET->value]);
     }
 
     /**

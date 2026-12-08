@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AddUserReqest;
 use App\Http\Requests\ChangeUserStatusRequest;
+use App\Http\Requests\IndexPermissionRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Http\Resources\Auth\UserResource;
 use App\Http\Resources\PermissionResource;
@@ -54,7 +55,7 @@ class AdminController extends Controller
         return $this->success(new UserResource($user));
     }
 
-    public function showPermissions(): JsonResponse
+    public function showPermissions(IndexPermissionRequest $request): JsonResponse
     {
         return $this->success(PermissionResource::collection(Permission::all()));
     }
