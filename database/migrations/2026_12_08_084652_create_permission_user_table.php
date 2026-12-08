@@ -11,11 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('users_permissions', function (Blueprint $table) {
-            $table->ulid('id')->primary();
+        Schema::create('permission_user', function (Blueprint $table) {
             $table->foreignUlid('user_id')->references('id')->on('users')->restrictOnDelete();
             $table->foreignUlid('permission_id')->references('id')->on('permissions')->restrictOnDelete();
-            $table->timestamps();
+            $table->primary(['user_id','permission_id']);
         });
     }
 
@@ -24,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('users_permissions');
+        Schema::dropIfExists('permission_user');
     }
 };

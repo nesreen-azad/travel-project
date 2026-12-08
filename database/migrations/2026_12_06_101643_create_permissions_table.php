@@ -14,7 +14,10 @@ return new class extends Migration
         Schema::create('permissions', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->string('name',30);
-            $table->timestamps();
+            $table->string('display_en',30);
+            $table->string('display_ar',30);
+            $table->text('description_en');
+            $table->text('description_ar');
         });
     }
 
