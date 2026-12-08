@@ -30,6 +30,7 @@ class RegisterRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:100', Rule::unique(User::class, 'email')],
+            'is_active' => [Rule::boolean(true)],
             'password' => ['required', Password::default(), 'confirmed'],
         ];
     }
